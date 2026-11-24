@@ -1,0 +1,13 @@
+# compilado de maven
+target/
+
+# entregables que van aparte del repo
+*.mp4
+*.docx
+*.pdf
+provocar_deadlock.ps1
+
+# del IDE
+.idea/
+.vscode/
+*.iml

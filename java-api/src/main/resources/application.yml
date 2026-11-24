@@ -1,0 +1,35 @@
+# Santiago Esquetini
+# Parte 2: configuración de la conexión y del API | Taller 24-11
+server:
+  port: 8080
+
+spring:
+  application:
+    name: comisariato-java-api
+  datasource:
+    # la clave se puede pasar por variable de entorno para no dejarla escrita
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=Comisariato_Esquetini;encrypt=true;trustServerCertificate=true}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:Comisariato.2026}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  # formato corto para que se lea en la consola
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %logger{0} - %msg%n"
+  level:
+    root: WARN
+    edu.comisariato: INFO

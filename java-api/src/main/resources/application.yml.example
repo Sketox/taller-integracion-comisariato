@@ -1,0 +1,33 @@
+# Santiago Esquetini
+# Parte 2: ejemplo de configuración, copiar como application.yml | Taller 24-11
+server:
+  port: 8080
+
+spring:
+  application:
+    name: comisariato-java-api
+  datasource:
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=Comisariato_Esquetini;encrypt=true;trustServerCertificate=true}
+    username: ${DB_USER:usuario}
+    password: ${DB_PASSWORD:clave}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss} %-5level %logger{0} - %msg%n"
+  level:
+    root: WARN
+    edu.comisariato: INFO
