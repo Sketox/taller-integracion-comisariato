@@ -11,7 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import edu.comisariato.api.dto.VentaEmpleadoResponse;
 import edu.comisariato.api.service.VentaService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Tag(name = "Empleados")
 @RestController
 @RequestMapping("/api/empleados")
 public class EmpleadoController {
@@ -23,6 +26,8 @@ public class EmpleadoController {
     }
 
     // si existe pero no vendió nada devuelve [] con 200
+    @Operation(summary = "Ventas de un empleado (fn_VentasPorEmpleado)",
+            description = "200 con sus ventas o [] si no vendió nada, 404 si el empleado no existe.")
     @GetMapping("/{empleadoId}/ventas")
     public List<VentaEmpleadoResponse> ventas(@PathVariable int empleadoId) {
         return servicio.ventasPorEmpleado(empleadoId);

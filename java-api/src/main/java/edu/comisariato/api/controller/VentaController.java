@@ -14,8 +14,11 @@ import edu.comisariato.api.dto.AnularVentaRequest;
 import edu.comisariato.api.dto.VentaRequest;
 import edu.comisariato.api.dto.VentaResponse;
 import edu.comisariato.api.service.VentaService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
+@Tag(name = "Ventas")
 @RestController
 @RequestMapping("/api/ventas")
 public class VentaController {
@@ -26,12 +29,17 @@ public class VentaController {
         this.servicio = servicio;
     }
 
+    @Operation(summary = "Registrar una venta (usp_RegistrarVenta)",
+            description = "201 creada, 400 falta un dato, 404 cliente/empleado/producto no existe, "
+                    + "409 factura repetida, 422 stock insuficiente. El total lo calcula el SP.")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public VentaResponse registrar(@Valid @RequestBody VentaRequest req) {
         return servicio.registrar(req);
     }
 
+    @Operation(summary = "Anular una venta (usp_AnularVenta)",
+            description = "200 anulada, 404 la venta no existe, 409 ya estaba anulada.")
     @PostMapping("/{ventaId}/anular")
     public VentaResponse anular(@PathVariable int ventaId, @Valid @RequestBody AnularVentaRequest req) {
         return servicio.anular(ventaId, req.empleadoId());
