@@ -7,11 +7,28 @@ spring:
   application:
     name: comisariato-java-api
   datasource:
-    # la clave se puede pasar por variable de entorno para no dejarla escrita
-    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=Comisariato_Esquetini;encrypt=true;trustServerCertificate=true}
+    # applicationName para reconocer las conexiones del API en sys.dm_exec_sessions
+    url: ${DB_URL:jdbc:sqlserver://localhost:1433;databaseName=Comisariato_Esquetini;encrypt=true;trustServerCertificate=true;applicationName=ComisariatoJavaApi}
     username: ${DB_USER:sa}
-    password: ${DB_PASSWORD:Comisariato.2026}
+    # sin valor por defecto: si falta la variable el API no arranca, así la clave no queda en el repo
+    password: ${DB_PASSWORD}
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      pool-name: ComisariatoPool
+      # el servidor tiene 8 núcleos: (8 x 2) + 1 = 17 para todo SQL Server, y lo comparte con el API de .NET
+      maximum-pool-size: 8
+      # sin carga basta con 2 abiertas, las demás se abren si hacen falta
+      minimum-idle: 2
+      idle-timeout: 300000
+      # la base está en la misma máquina, si en 5 s no hay conexión es que algo está caído
+      connection-timeout: 5000
+      # 25 min, por debajo de los 30 min a los que se suele cortar una conexión inactiva
+      max-lifetime: 1500000
+      # se prueba antes de entregarla, por si SQL Server ya la cerró
+      connection-test-query: SELECT 1
+      validation-timeout: 3000
+      # avisa en el log si alguien se queda con una conexión más de 10 s
+      leak-detection-threshold: 10000
 
 springdoc:
   swagger-ui:
@@ -33,3 +50,5 @@ logging:
   level:
     root: WARN
     edu.comisariato: INFO
+    # al arrancar imprime la configuración del pool, para ver que sí tomó los valores
+    com.zaxxer.hikari.HikariConfig: DEBUG
